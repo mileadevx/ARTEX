@@ -7,7 +7,7 @@ on:
 
 jobs:
   go:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     services:
       postgres:
         image: postgres:16-alpine
@@ -87,7 +87,7 @@ jobs:
   # day it lands. Once the pinned floor is raised, drop continue-on-error and
   # this becomes a required check.
   go-stable:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     continue-on-error: true
     services:
       postgres:
@@ -119,7 +119,7 @@ jobs:
       - run: go test -p 1 ./...
 
   shell:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       # shellcheck is preinstalled on the ubuntu runners. -S warning: the scripts
@@ -133,7 +133,7 @@ jobs:
       - run: bash scripts/test-bot-context.sh
 
   web:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: web
@@ -152,7 +152,7 @@ jobs:
       - run: npm run build:static
 
   python:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
