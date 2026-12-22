@@ -12,7 +12,7 @@ permissions:
 jobs:
   # ① Frontend static export (once), reused by the cross-compiled platform builds
   frontend:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,7 +32,7 @@ jobs:
   # ② Cross-compile for five platforms (with embedded frontend) + zip packaging
   binaries:
     needs: frontend
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     strategy:
       matrix:
         include:
@@ -83,7 +83,7 @@ jobs:
   # ③ Collect all zips → create the GitHub Release
   release:
     needs: binaries
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: write # create the Release (softprops/action-gh-release)
       id-token: write # Sigstore signing of the provenance attestation
@@ -161,7 +161,7 @@ jobs:
   docker:
     needs: binaries
     if: ${{ vars.DOCKERHUB_ENABLED == 'true' && github.event_name == 'push' }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4 # fetch the Dockerfile and skills/
       - uses: actions/download-artifact@v4
